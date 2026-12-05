@@ -3,8 +3,7 @@
 # Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default owner for everything in the repo.
-*                       @tyhallcsu
-
+*                       @tyhallcsu @essremodel
 # Extension code paths — keep ownership tight to the maintainer.
 /manifest.json          @tyhallcsu
 /background.js          @tyhallcsu
