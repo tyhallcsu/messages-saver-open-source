@@ -4,6 +4,7 @@
 
 # Default owner for everything in the repo.
 *                       @tyhallcsu @essremodel
+
 # Extension code paths — keep ownership tight to the maintainer.
 /manifest.json          @tyhallcsu
 /background.js          @tyhallcsu
