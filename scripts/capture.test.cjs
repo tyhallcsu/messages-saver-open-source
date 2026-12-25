@@ -256,6 +256,23 @@ test("navigation waits for the new thread and exports only that thread", async (
     ["attachments", "direction", "reactions", "sender", "text", "timestamp"]);
 });
 
+test("same-thread URL churn keeps the buffer; switching threads clears it", async () => {
+  const h = harness({ pacing: "off" });
+  await start(h);
+  assert.equal((await h.status()).total, 1);
+  h.location.href = "https://www.messenger.com/t/synthetic?ref=churn#frag";
+  await h.tick(3000);
+  assert.equal((await h.status()).total, 1);
+  assert.equal((await h.send("EXPORT")).messages[0].text, "Synthetic current message");
+  h.location.href = "https://www.messenger.com/t/another-synthetic";
+  const next = h.replaceRoot().append(new Element("row", "Another synthetic conversation"));
+  next.scrollTop = 800;
+  await h.tick(3000);
+  const output = await h.send("EXPORT");
+  assert.equal(output.messages.length, 1);
+  assert.equal(output.messages[0].text, "Another synthetic conversation");
+});
+
 test("manual mode recovers from root replacement without starting automatic scrolling", async () => {
   const h = harness({ pacing: "off" });
   await start(h);

@@ -41,7 +41,7 @@ jobs:
           done
 
       - name: Capture regression tests (synthetic DOM, no network)
-        run: node --test scripts/capture.test.cjs
+        run: node --test scripts/capture.test.cjs scripts/popup-release.test.cjs
 
       - name: Verify every manifest path exists on disk
         run: |
