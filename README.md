@@ -58,6 +58,10 @@ Open Chat Archiver runs entirely inside your browser session. It reads only the 
 
 ## Install
 
+**From a release:** Download the `open-chat-archiver-<version>.zip` asset from [the latest release](https://github.com/tyhallcsu/messages-saver-open-source/releases/latest). Extract it into a permanent folder, then follow the Chrome steps below. Select the folder containing [manifest.json](manifest.json). Moving or deleting it later can break an unpacked installation.
+
+**From source:** Use the clone commands below if you want the current development version.
+
 There is no build step. Load the extension source directly in Chrome.
 
 ```bash
